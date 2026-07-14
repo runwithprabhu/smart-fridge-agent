@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Family Hub — Open Source</title>
+<style>
+  :root {
+    --panel: #262b31;
+    --panel-raised: #2f353c;
+    --panel-line: #3a4149;
+    --ink: #eef1f0;
+    --ink-dim: #9aa3ab;
+    --sage: #7ca982;
+    --sage-dim: #4f6b54;
+    --amber: #e8a33d;
+    --danger: #d97757;
+    --radius: 14px;
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 15% -10%, #333b42 0%, transparent 45%),
+      radial-gradient(circle at 100% 110%, #20262c 0%, transparent 50%),
+      #1c2126;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+  }
+
+  .device {
+    width: 100%;
+    max-width: 1040px;
+    background: linear-gradient(180deg, #2a3238 0%, #20262b 100%);
+    border-radius: 28px;
+    border: 1px solid #3a4249;
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.03);
+    padding: 22px;
+  }
+
+  .device-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px 18px;
+    border-bottom: 1px solid var(--panel-line);
+    margin-bottom: 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--sage), var(--sage-dim));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .brand-text h1 {
+    font-size: 15px;
+    margin: 0;
+    letter-spacing: 0.02em;
+    font-weight: 650;
+  }
+
+  .brand-text p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--ink-dim);
+  }
+
+  .status-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--ink-dim);
+    border: 1px solid var(--panel-line);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .status-dot::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sage);
+    box-shadow: 0 0 8px var(--sage);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+  }
+
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .chat-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 460px;
+  }
+
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 4px 4px 12px;
+    max-height: 440px;
+  }
+
+  .msg {
+    max-width: 82%;
+    padding: 11px 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+
+  .msg.user {
+    align-self: flex-end;
+    background: var(--sage-dim);
+    color: #eef4ef;
+    border-bottom-right-radius: 4px;
+  }
+
+  .msg.agent {
+    align-self: flex-start;
+    background: var(--panel-raised);
+    border: 1px solid var(--panel-line);
+    border-bottom-left-radius: 4px;
+  }
+
+  .msg.system {
+    align-self: center;
+    color: var(--ink-dim);
+    font-size: 12px;
+    background: none;
+    padding: 2px 8px;
+  }
+
+  .empty-state {
+    margin: auto;
+    text-align: center;
+    color: var(--ink-dim);
+    font-size: 13px;
+    padding: 20px;
+  }
+
+  .composer {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    border-top: 1px solid var(--panel-line);
+    padding-top: 12px;
+  }
+
+  .composer input {
+    flex: 1;
+    background: var(--panel-raised);
+    border: 1px solid var(--panel-line);
+    border-radius: 10px;
+    color: var(--ink);
+    padding: 12px 14px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .composer input:focus { border-color: var(--sage); }
+
+  .composer button {
+    background: var(--sage);
+    color: #14201a;
+    border: none;
+    border-radius: 10px;
+    padding: 0 18px;
+    font-weight: 650;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .composer button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .side h2 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-dim);
+    margin: 0 0 12px;
+  }
+
+  /* Pipeline trace rail — the signature element: shows the actual
+     LangGraph nodes that fired for the last turn, in order. */
+  .rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .rail-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    opacity: 0.35;
+    transition: opacity 0.25s ease;
+  }
+
+  .rail-step.hit { opacity: 1; }
+
+  .rail-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--panel-line);
+    flex-shrink: 0;
+  }
+
+  .rail-step.hit .rail-dot {
+    background: var(--sage);
+    box-shadow: 0 0 6px var(--sage);
+  }
+
+  .rail-line {
+    width: 1px;
+    height: 16px;
+    background: var(--panel-line);
+    margin-left: 4px;
+  }
+
+  .rail-label {
+    font-size: 12.5px;
+  }
+
+  .card-empty {
+    font-size: 12.5px;
+    color: var(--ink-dim);
+  }
+
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    font-size: 12px;
+    background: var(--panel-raised);
+    border: 1px solid var(--panel-line);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+
+  .reminder-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .reminder-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--amber);
+    margin-top: 5px;
+    flex-shrink: 0;
+    box-shadow: 0 0 6px var(--amber);
+  }
+
+  .guardrail-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-dim);
+  }
+
+  .guardrail-pill {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 650;
+  }
+
+  .guardrail-pill.pass {
+    background: rgba(124,169,130,0.18);
+    color: var(--sage);
+  }
+
+  .guardrail-pill.fail {
+    background: rgba(217,119,87,0.18);
+    color: var(--danger);
+  }
+</style>
+</head>
+<body>
+
+<div class="device">
+  <div class="device-header">
+    <div class="brand">
+      <div class="brand-mark">🥬</div>
+      <div class="brand-text">
+        <h1>Family Hub — Open Source</h1>
+        <p>inventory → recipe RAG → timing → reminder → shopping list</p>
+      </div>
+    </div>
+    <div class="status-dot" id="statusDot">local model ready</div>
+  </div>
+
+  <div class="layout">
+    <div class="panel chat-panel">
+      <div class="messages" id="messages">
+        <div class="empty-state" id="emptyState">
+          Ask what's for dinner, or name a target time — e.g.<br/>
+          "I want something with chicken and broccoli, ready by 7pm"
+        </div>
+      </div>
+      <div class="composer">
+        <input id="input" type="text" placeholder="Ask your fridge…" />
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="panel">
+        <h2>Pipeline trace</h2>
+        <div class="rail" id="rail"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Reminder</h2>
+        <div id="reminderBox"><div class="card-empty">No reminder set yet.</div></div>
+      </div>
+
+      <div class="panel">
+        <h2>Shopping list</h2>
+        <div id="shoppingBox"><div class="card-empty">Nothing missing yet.</div></div>
+      </div>
+
+      <div class="panel">
+        <h2>Grounding check</h2>
+        <div id="guardrailBox"><div class="card-empty">Runs after every response.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PIPELINE = [
+    { key: "inventory", label: "Inventory check" },
+    { key: "recipe_rag", label: "Recipe RAG" },
+    { key: "timing_reasoning", label: "Timing reasoning" },
+    { key: "reminder_step", label: "Reminder" },
+    { key: "shopping_list_step", label: "Shopping list" },
+    { key: "compose_response", label: "Compose response" },
+    { key: "guardrail_check", label: "Guardrail check" },
+  ];
+
+  const messagesEl = document.getElementById("messages");
+  const emptyState = document.getElementById("emptyState");
+  const inputEl = document.getElementById("input");
+  const sendBtn = document.getElementById("sendBtn");
+  const railEl = document.getElementById("rail");
+  const reminderBox = document.getElementById("reminderBox");
+  const shoppingBox = document.getElementById("shoppingBox");
+  const guardrailBox = document.getElementById("guardrailBox");
+  const statusDot = document.getElementById("statusDot");
+
+  renderRail([]);
+
+  function addMessage(role, text) {
+    if (emptyState) emptyState.remove();
+    const div = document.createElement("div");
+    div.className = `msg ${role}`;
+    div.textContent = text;
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function renderRail(trace) {
+    railEl.innerHTML = "";
+    PIPELINE.forEach((step, i) => {
+      const hit = trace.includes(step.key);
+      const wrap = document.createElement("div");
+
+      const row = document.createElement("div");
+      row.className = `rail-step ${hit ? "hit" : ""}`;
+      row.innerHTML = `<div class="rail-dot"></div><div class="rail-label">${step.label}</div>`;
+      wrap.appendChild(row);
+
+      if (i < PIPELINE.length - 1) {
+        const line = document.createElement("div");
+        line.className = "rail-line";
+        line.style.marginLeft = "13px";
+        line.style.opacity = hit ? "1" : "0.35";
+        wrap.appendChild(line);
+      }
+      railEl.appendChild(wrap);
+    });
+  }
+
+  function renderReminder(reminder) {
+    if (!reminder) {
+      reminderBox.innerHTML = '<div class="card-empty">No reminder set yet.</div>';
+      return;
+    }
+    reminderBox.innerHTML = `
+      <div class="reminder-row">
+        <div class="reminder-dot"></div>
+        <div>${escapeHtml(reminder.message)}</div>
+      </div>`;
+  }
+
+  function renderShopping(list) {
+    if (!list || list.length === 0) {
+      shoppingBox.innerHTML = '<div class="card-empty">Nothing missing — you have everything.</div>';
+      return;
+    }
+    shoppingBox.innerHTML = `<div class="chip-list">${list
+      .map((item) => `<span class="chip">${escapeHtml(item)}</span>`)
+      .join("")}</div>`;
+  }
+
+  function renderGuardrail(passed, notes) {
+    const pillClass = passed ? "pass" : "fail";
+    const pillText = passed ? "Grounded" : "Failed";
+    guardrailBox.innerHTML = `
+      <div class="guardrail-row">
+        <span class="guardrail-pill ${pillClass}">${pillText}</span>
+        <span>${escapeHtml(notes || "")}</span>
+      </div>`;
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  async function sendMessage() {
+    const text = inputEl.value.trim();
+    if (!text) return;
+
+    addMessage("user", text);
+    inputEl.value = "";
+    sendBtn.disabled = true;
+    statusDot.textContent = "thinking…";
+
+    try {
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text }),
+      });
+
+      if (!res.ok) {
+        const errBody = await res.text();
+        addMessage("system", `Request failed (${res.status}): ${errBody.slice(0, 200)}`);
+        statusDot.textContent = "error";
+        return;
+      }
+
+      const data = await res.json();
+      addMessage("agent", data.response || "(empty response)");
+      renderRail(data.trace || []);
+      renderReminder(data.reminder);
+      renderShopping(data.shopping_list);
+      renderGuardrail(data.guardrail_passed, data.guardrail_notes);
+      statusDot.textContent = "local model ready";
+    } catch (err) {
+      addMessage("system", `Network error: ${err.message}`);
+      statusDot.textContent = "disconnected";
+    } finally {
+      sendBtn.disabled = false;
+      inputEl.focus();
+    }
+  }
+
+  sendBtn.addEventListener("click", sendMessage);
+  inputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") sendMessage();
+  });
+</script>
+</body>
+</html>

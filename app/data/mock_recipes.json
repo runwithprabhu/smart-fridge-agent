@@ -1,0 +1,33 @@
+[
+  {
+    "name": "Garlic Soy Chicken Thighs with Broccoli",
+    "ingredients": ["chicken thighs", "garlic", "soy sauce", "broccoli", "rice"],
+    "steps": [
+      "Marinate chicken thighs in soy sauce and minced garlic for 15 minutes.",
+      "Sear chicken thighs skin-side down 6 minutes, flip, cook 8 more minutes.",
+      "Steam broccoli 5 minutes.",
+      "Serve over rice."
+    ],
+    "total_time_minutes": 35
+  },
+  {
+    "name": "Simple Fried Rice",
+    "ingredients": ["rice", "eggs", "soy sauce", "garlic"],
+    "steps": [
+      "Scramble eggs, set aside.",
+      "Fry garlic in oil, add cold rice, break up clumps.",
+      "Add soy sauce and scrambled eggs, toss 3 minutes."
+    ],
+    "total_time_minutes": 15
+  },
+  {
+    "name": "Broccoli Cheddar Omelette",
+    "ingredients": ["eggs", "broccoli", "milk"],
+    "steps": [
+      "Steam broccoli until tender.",
+      "Whisk eggs with a splash of milk.",
+      "Pour into a hot pan, add broccoli, fold when set."
+    ],
+    "total_time_minutes": 12
+  }
+]

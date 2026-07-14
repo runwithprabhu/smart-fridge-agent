@@ -1,0 +1,9 @@
+[
+  {"name": "chicken thighs", "category": "protein", "quantity": "1.2 lb", "expires_in_days": 2},
+  {"name": "broccoli", "category": "produce", "quantity": "1 head", "expires_in_days": 4},
+  {"name": "garlic", "category": "produce", "quantity": "4 cloves", "expires_in_days": 20},
+  {"name": "soy sauce", "category": "pantry", "quantity": "half bottle", "expires_in_days": 180},
+  {"name": "rice", "category": "pantry", "quantity": "2 cups", "expires_in_days": 365},
+  {"name": "eggs", "category": "dairy", "quantity": "6", "expires_in_days": 14},
+  {"name": "milk", "category": "dairy", "quantity": "1 quart", "expires_in_days": 5}
+]
